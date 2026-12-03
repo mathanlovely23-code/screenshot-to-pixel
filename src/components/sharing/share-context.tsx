@@ -22,7 +22,7 @@ export function ShareProvider({ children }: { children: ReactNode }) {
   const [code, setCode] = useState("LD8K2X");
   const [direction, setDirection] = useState<"sent" | "received">("sent");
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [profile, setProfile] = useState({ name: "Alex Morgan", device: "Alex’s laptop" });
+  const [profile, setProfile] = useState({ name: "Mathan", device: "Alex’s laptop" });
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
