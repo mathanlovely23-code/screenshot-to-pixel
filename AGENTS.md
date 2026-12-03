@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep shared navigation and ephemeral sharing state in the root shell so file selection and history survive page navigation.
+- Keep file sharing explicitly simulated until a real peer-to-peer transport is integrated; never upload user-selected files in this frontend demonstration.
+- Give each workspace page a separate TanStack file route and its own metadata so every navigation destination is directly addressable.
+- Define visual styles and theme colors in the global CSS design system so all pages share accessible light and dark appearances.
