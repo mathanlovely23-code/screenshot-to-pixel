@@ -131,3 +131,15 @@ export function pageHead(title: string, description: string) {
     ],
   };
 }
+export type QrScanResult =
+  | { status: "valid"; code: string }
+  | { status: "invalid" }
+  | { status: "unreadable" };
+/** Only "linkdrop:" + six letters/digits, as shown on the QR page, belongs to this app. */
+export function parseQrPayload(text: string | null | undefined): QrScanResult {
+  const value = (text ?? "").trim();
+  if (!value) return { status: "unreadable" };
+  const match = /^linkdrop:([A-Za-z0-9]{6})$/i.exec(value);
+  if (!match?.[1]) return { status: "invalid" };
+  return { status: "valid", code: match[1].toUpperCase() };
+}

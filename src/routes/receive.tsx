@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Camera, ScanLine, ArrowRight, Check, X, ShieldCheck } from "lucide-react";
+import { Camera, ScanLine, ArrowRight, Check, X, ShieldCheck, CircleCheck, CircleX, ScanSearch, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -19,6 +19,7 @@ import {
   totalSize,
   formatSize,
   pageHead,
+  parseQrPayload,
 } from "@/lib/sharing";
 export const Route = createFileRoute("/receive")({
   head: () =>
@@ -36,6 +37,7 @@ function Receive() {
   const [incoming, setIncoming] = useState(false);
   const [camera, setCamera] = useState(false);
   const [cameraError, setCameraError] = useState("");
+  const [scanStatus, setScanStatus] = useState<"valid" | "invalid" | "unreadable" | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stopScanner = useRef<(() => void) | null>(null);
   const incomingFiles = files.length ? files : demoFiles;
@@ -64,9 +66,19 @@ function Receive() {
           undefined,
           video.current,
           (result, _error, scannerControls) => {
-            if (result && !cancelled) {
-              scannerControls.stop();
-              connect(result.getText());
+            if (cancelled) return;
+            const unreadable =
+              !result && (_error?.name === "ChecksumException" || _error?.name === "FormatException");
+            if (!result && !unreadable) return;
+            scannerControls.stop();
+            const parsed = unreadable ? { status: "unreadable" as const } : parseQrPayload(result?.getText());
+            setScanStatus(parsed.status);
+            if (parsed.status === "valid") {
+              window.setTimeout(() => {
+                if (cancelled) return;
+                setScanStatus(null);
+                connect(parsed.code);
+              }, 1200);
             }
           },
         );
@@ -88,6 +100,11 @@ function Receive() {
       stopScanner.current = null;
     };
   }, [camera, code]);
+  const retryScan = () => {
+    setScanStatus(null);
+    setCamera(false);
+    window.setTimeout(() => setCamera(true), 0);
+  };
   return (
     <div className="page-enter page-width">
       <PageHeading title="Receive files" description="Make room for something good." />
@@ -97,6 +114,42 @@ function Receive() {
             {camera && (
               <video ref={video} autoPlay muted playsInline aria-label="QR scanner camera" />
             )}
+            {scanStatus && (
+              <div
+                className={`scan-status ${scanStatus === "valid" ? "is-success" : "is-error"}`}
+                role={scanStatus === "valid" ? "status" : "alert"}
+              >
+                <span className="scan-status-icon">
+                  {scanStatus === "valid" ? (
+                    <CircleCheck size={30} />
+                  ) : scanStatus === "invalid" ? (
+                    <CircleX size={30} />
+                  ) : (
+                    <ScanSearch size={30} />
+                  )}
+                </span>
+                <h3>
+                  {scanStatus === "valid"
+                    ? "Valid QR Code"
+                    : scanStatus === "invalid"
+                      ? "Invalid QR Code"
+                      : "Unable to Read QR Code"}
+                </h3>
+                <p>
+                  {scanStatus === "valid"
+                    ? "Connecting to the device…"
+                    : scanStatus === "invalid"
+                      ? "This QR code is not valid. Please scan a valid QR code from our application."
+                      : "The QR code could not be read. Hold it steady in good light and try again."}
+                </p>
+                {scanStatus !== "valid" && (
+                  <Button variant="destructive" onClick={retryScan}>
+                    <RotateCcw size={16} />
+                    {scanStatus === "invalid" ? "Try Again" : "Retry"}
+                  </Button>
+                )}
+              </div>
+            )}
             <div className="scanner-frame">
               <ScanLine size={54} strokeWidth={1.2} />
             </div>
@@ -105,6 +158,7 @@ function Receive() {
               variant={camera ? "secondary" : "default"}
               onClick={() => {
                 setCameraError("");
+                setScanStatus(null);
                 setCamera((previous) => !previous);
               }}
             >

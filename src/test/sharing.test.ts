@@ -38,3 +38,17 @@ describe("Multi-file sharing", () => {
     expect(filterHistory(sampleHistory, "presentation", "sent", "completed")).toHaveLength(0);
   });
 });
+import { parseQrPayload } from "@/lib/sharing";
+describe("QR validation", () => {
+  it("accepts app QR codes", () => {
+    expect(parseQrPayload("linkdrop:ld8k2x")).toEqual({ status: "valid", code: "LD8K2X" });
+  });
+  it("rejects QR codes from other sources", () => {
+    expect(parseQrPayload("https://example.com").status).toBe("invalid");
+    expect(parseQrPayload("ABC123").status).toBe("invalid");
+    expect(parseQrPayload("linkdrop:AB12").status).toBe("invalid");
+  });
+  it("treats empty codes as unreadable", () => {
+    expect(parseQrPayload("   ").status).toBe("unreadable");
+  });
+});

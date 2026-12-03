@@ -1648,3 +1648,27 @@
     scroll-behavior: auto !important;
   }
 }
+.scan-status {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  animation: scan-status-in 0.35s ease-out;
+}
+.scan-status h3 { font-size: 1.1rem; font-weight: 700; }
+.scan-status p { max-width: 22rem; font-size: 0.9rem; color: var(--muted-foreground); }
+.scan-status-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; }
+.scan-status.is-success h3, .scan-status.is-success .scan-status-icon { color: #16a34a; }
+.scan-status.is-success .scan-status-icon { background: color-mix(in oklab, #16a34a 15%, transparent); animation: scan-pop 0.45s ease-out; }
+.scan-status.is-error h3, .scan-status.is-error .scan-status-icon { color: #dc2626; }
+.scan-status.is-error .scan-status-icon { background: color-mix(in oklab, #dc2626 15%, transparent); animation: scan-shake 0.45s ease-in-out; }
+@keyframes scan-status-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes scan-pop { 0% { transform: scale(0.5); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes scan-shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .scan-status, .scan-status-icon { animation: none !important; } }
