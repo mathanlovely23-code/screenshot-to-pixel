@@ -37,3 +37,4 @@ use the editor.
 - Isolate Electron under electron/ and use a separate desktop Vite configuration so packaging never changes the web deployment or UI.
 - Run the desktop TanStack Node server in an Electron utility process behind a loopback-only, same-origin proxy; never use file:// or expose Node APIs to the renderer.
 - Generate NSIS installers on Windows using electron-builder; sandbox cross-platform packaging cannot establish Windows installation readiness.
+- Use direct Vite/TanStack/Nitro plugins only in the separate desktop configuration because the Lovable wrapper pins sandbox builds to the web deployment target.

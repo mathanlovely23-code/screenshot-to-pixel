@@ -7,9 +7,7 @@
 - [x] Configure Windows installer generation and document compatibility findings.
 - [x] Run desktop integration and existing regression tests.
 - [ ] Generate and test Setup.exe (blocked: requires a Windows build/test machine).
-- [ ] Recommend and connect backend, private storage and database for real sharing.
-- [ ] Implement real uploads, secure session QR codes and cross-device downloads.
-- [ ] Show actual upload/download progress without changing existing layouts.
-- [ ] Automatically delete expired shared files.
-- [ ] Verify real same-Wi-Fi and internet sharing flows and security.
-- [ ] Adapt Electron packaging for the hosted sharing service.
+- [x] Verify the production desktop server and package configuration without changing the application.
+- [x] Provide Windows build commands and an automated Windows installer workflow.
+
+Real sharing work is paused at the user's request; desktop packaging preserves the current functionality.

@@ -4,6 +4,14 @@ const http = require("node:http");
 const { HOST, ORIGIN, isOwnUrl, isAllowedRequest, allowPermission } = require("./policy.cjs");
 const { createProxy, listen, waitForServer } = require("./local-server.cjs");
 const builder = require("./builder.cjs");
+const { spawnSync } = require("node:child_process");
+const path = require("node:path");
+
+test("installer generation refuses non-Windows hosts", { skip: process.platform === "win32" }, () => {
+  const result = spawnSync(process.execPath, [path.join(__dirname, "build.cjs")], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /must run on Windows/);
+});
 
 test("Windows installer is NSIS x64 and bundles the app's server", () => {
   assert.deepEqual(builder.win.target, [{ target: "nsis", arch: ["x64"] }]);

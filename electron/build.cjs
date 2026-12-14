@@ -1,7 +1,8 @@
 const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 const fs = require("node:fs");
-if (process.platform !== "win32") {
+const buildOnly = process.argv.includes("--build-only");
+if (!buildOnly && process.platform !== "win32") {
   console.error("Windows installer generation must run on Windows. This environment cannot verify Windows installation.");
   process.exit(1);
 }
@@ -19,6 +20,6 @@ const output = path.join(root, "desktop-dist");
 if (!fs.existsSync(path.join(output, "server", "index.mjs")) || !fs.existsSync(path.join(output, "public"))) {
   throw new Error("Missing TanStack server or public assets. Packaging has been stopped.");
 }
-if (!process.argv.includes("--build-only")) {
+if (!buildOnly) {
   run(path.join(root, "node_modules", "electron-builder", "cli.js"), ["--config", "electron/builder.cjs", "--win", "--x64"]);
 }
