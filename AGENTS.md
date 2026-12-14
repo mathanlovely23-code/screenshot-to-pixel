@@ -34,3 +34,6 @@ use the editor.
 - Keep file sharing explicitly simulated until a real peer-to-peer transport is integrated; never upload user-selected files in this frontend demonstration.
 - Give each workspace page a separate TanStack file route and its own metadata so every navigation destination is directly addressable.
 - Define visual styles and theme colors in the global CSS design system so all pages share accessible light and dark appearances.
+- Isolate Electron under electron/ and use a separate desktop Vite configuration so packaging never changes the web deployment or UI.
+- Run the desktop TanStack Node server in an Electron utility process behind a loopback-only, same-origin proxy; never use file:// or expose Node APIs to the renderer.
+- Generate NSIS installers on Windows using electron-builder; sandbox cross-platform packaging cannot establish Windows installation readiness.

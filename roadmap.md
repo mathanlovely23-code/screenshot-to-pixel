@@ -3,3 +3,13 @@
 - [x] Build file selection, QR connection, receiving, and simulated transfer flow.
 - [x] Build searchable history and editable settings.
 - [x] Verify all pages and the complete demo flow on desktop and mobile.
+- [x] Integrate Electron with the existing TanStack app without changing screens.
+- [x] Configure Windows installer generation and document compatibility findings.
+- [x] Run desktop integration and existing regression tests.
+- [ ] Generate and test Setup.exe (blocked: requires a Windows build/test machine).
+- [ ] Recommend and connect backend, private storage and database for real sharing.
+- [ ] Implement real uploads, secure session QR codes and cross-device downloads.
+- [ ] Show actual upload/download progress without changing existing layouts.
+- [ ] Automatically delete expired shared files.
+- [ ] Verify real same-Wi-Fi and internet sharing flows and security.
+- [ ] Adapt Electron packaging for the hosted sharing service.

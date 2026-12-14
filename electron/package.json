@@ -1,0 +1,8 @@
+{
+  "name": "linkdrop-desktop",
+  "productName": "Linkdrop",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for the existing QR File Sharing application",
+  "author": "Mathan",
+  "main": "main.cjs"
+}
